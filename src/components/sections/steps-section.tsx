@@ -11,10 +11,14 @@ export function StepsSection({ dict }: StepsSectionProps) {
   const { steps } = dict;
 
   return (
-    <section className="py-24 bg-muted/40">
+    <section className="py-28 bg-muted/30">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-16">
-          <h2 className="text-3xl sm:text-4xl font-bold text-foreground">
+          <div
+            className="w-10 h-0.5 bg-primary mx-auto mb-5 rounded-full"
+            aria-hidden
+          />
+          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-foreground">
             {steps.title}
           </h2>
           <p className="mt-4 text-muted-foreground text-lg max-w-xl mx-auto">
@@ -22,29 +26,45 @@ export function StepsSection({ dict }: StepsSectionProps) {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div className="max-w-2xl mx-auto">
           {steps.items.map((step, idx) => (
             <motion.div
               key={step.step}
-              className="relative"
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
+              className="flex gap-6 sm:gap-8"
+              initial={{ opacity: 0, x: -24 }}
+              whileInView={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.5, delay: idx * 0.1 }}
               viewport={{ once: true }}
             >
-              {/* Connector line */}
-              {idx < steps.items.length - 1 && (
-                <div
-                  aria-hidden
-                  className="hidden lg:block absolute top-5 left-[calc(50%+24px)] right-0 h-px bg-border"
-                />
-              )}
-              <div className="flex flex-col items-center text-center lg:items-start lg:text-left gap-4">
-                <div className="w-10 h-10 rounded-full bg-primary text-primary-foreground flex items-center justify-center text-sm font-bold shrink-0 z-10">
-                  {step.step}
+              {/* Circle + vertical connector */}
+              <div className="flex flex-col items-center">
+                <div className="relative shrink-0">
+                  <div
+                    className="absolute inset-0 rounded-full bg-primary/15 scale-[1.6]"
+                    aria-hidden
+                  />
+                  <div className="relative w-12 h-12 rounded-full bg-primary text-primary-foreground flex items-center justify-center font-black text-base z-10">
+                    {step.step}
+                  </div>
                 </div>
-                <div>
-                  <h3 className="font-bold text-base text-foreground mb-2">
+
+                {/* Connector line */}
+                {idx < steps.items.length - 1 && (
+                  <div
+                    className="w-px flex-1 min-h-10 mt-3"
+                    style={{
+                      background:
+                        "linear-gradient(to bottom, oklch(0.43 0.063 232 / 0.35), oklch(0.43 0.063 232 / 0.08))",
+                    }}
+                    aria-hidden
+                  />
+                )}
+              </div>
+
+              {/* Content */}
+              <div className={idx < steps.items.length - 1 ? "pb-12" : "pb-0"}>
+                <div className="pt-2.5">
+                  <h3 className="font-bold text-lg text-foreground mb-2">
                     {step.title}
                   </h3>
                   <p className="text-sm text-muted-foreground leading-relaxed">

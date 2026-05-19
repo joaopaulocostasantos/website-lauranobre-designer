@@ -36,7 +36,7 @@ const container = {
 };
 
 const item = {
-  hidden: { opacity: 0, scale: 0.96 },
+  hidden: { opacity: 0, scale: 0.97 },
   visible: {
     opacity: 1,
     scale: 1,
@@ -48,10 +48,14 @@ export function PortfolioSection({ dict, locale }: PortfolioSectionProps) {
   const { portfolio } = dict;
 
   return (
-    <section id="portfolio" className="py-24">
+    <section id="portfolio" className="py-28 bg-muted/30">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-16">
-          <h2 className="text-3xl sm:text-4xl font-bold text-foreground">
+          <div
+            className="w-10 h-0.5 bg-primary mx-auto mb-5 rounded-full"
+            aria-hidden
+          />
+          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-foreground">
             {portfolio.title}
           </h2>
           <p className="mt-4 text-muted-foreground text-lg max-w-xl mx-auto">
@@ -70,7 +74,7 @@ export function PortfolioSection({ dict, locale }: PortfolioSectionProps) {
             <motion.div key={project.slug} variants={item}>
               <Link
                 href={`/${locale}/portfolio/${project.slug}`}
-                className="group block rounded-2xl overflow-hidden border border-border hover:shadow-xl transition-shadow duration-300"
+                className="group block rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 bg-card"
                 aria-label={`Ver projeto: ${project.title}`}
               >
                 <div className="relative aspect-[4/3] bg-muted overflow-hidden">
@@ -81,19 +85,33 @@ export function PortfolioSection({ dict, locale }: PortfolioSectionProps) {
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                     className="object-cover group-hover:scale-105 transition-transform duration-500"
                   />
+                  {/* Hover overlay */}
+                  <div className="absolute inset-0 bg-primary/85 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                    <span className="flex items-center gap-2 text-white text-sm font-semibold px-5 py-2.5 rounded-full border border-white/40 bg-white/10 backdrop-blur-sm">
+                      {portfolio.viewAll}
+                      <ArrowRight size={14} />
+                    </span>
+                  </div>
+
+                  {/* Category badge — top left */}
+                  <div className="absolute top-3 left-3">
+                    <Badge
+                      variant="secondary"
+                      className="text-xs shadow-sm bg-background/90 backdrop-blur-sm text-foreground border-0"
+                    >
+                      {CATEGORY_LABELS[project.category]?.[locale] ??
+                        project.category}
+                    </Badge>
+                  </div>
                 </div>
                 <div className="p-5 bg-card">
-                  <Badge variant="secondary" className="mb-2 text-xs">
-                    {CATEGORY_LABELS[project.category]?.[locale] ??
-                      project.category}
-                  </Badge>
-                  <h3 className="font-bold text-base text-foreground group-hover:text-primary transition-colors">
+                  <h3 className="font-bold text-base text-foreground group-hover:text-primary transition-colors leading-snug">
                     {project.title}
                   </h3>
-                  <p className="text-sm text-muted-foreground mt-1 line-clamp-2">
+                  <p className="text-sm text-muted-foreground mt-1.5 line-clamp-2 leading-relaxed">
                     {project.description}
                   </p>
-                  <span className="inline-flex items-center gap-1 text-xs font-medium text-primary mt-3">
+                  <span className="inline-flex items-center gap-1 text-xs font-semibold text-primary mt-3 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
                     {portfolio.viewAll}
                     <ArrowRight size={12} />
                   </span>
@@ -104,13 +122,16 @@ export function PortfolioSection({ dict, locale }: PortfolioSectionProps) {
         </motion.div>
 
         <div className="mt-16 text-center">
-          <p className="text-lg font-semibold text-foreground mb-4">
+          <p className="text-lg font-semibold text-foreground mb-5">
             {portfolio.cta}
           </p>
           <ButtonLink
             href={`/${locale}/contato`}
             size="lg"
-            onClick={() => trackCtaClick("portfolio-cta", `/${locale}/contato`)}
+            className="shadow-lg shadow-primary/20"
+            onClick={() =>
+              trackCtaClick("portfolio-cta", `/${locale}/contato`)
+            }
           >
             {portfolio.ctaButton}
           </ButtonLink>

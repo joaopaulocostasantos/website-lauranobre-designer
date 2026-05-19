@@ -2,8 +2,18 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight, ExternalLink } from "lucide-react";
+import { SiInstagram, SiTiktok, SiBehance } from "react-icons/si";
+import { FaLinkedin } from "react-icons/fa";
 import { getDictionary } from "@/i18n";
 import { locales, type Locale } from "@/lib/locale";
+
+function getBrandIcon(href: string) {
+  if (href.includes("instagram")) return SiInstagram;
+  if (href.includes("tiktok")) return SiTiktok;
+  if (href.includes("behance")) return SiBehance;
+  if (href.includes("linkedin")) return FaLinkedin;
+  return null;
+}
 
 interface Props {
   params: Promise<{ locale: string }>;
@@ -56,6 +66,7 @@ export default async function BioPage({ params }: Props) {
             const isHighlighted = "highlight" in link && link.highlight;
 
             if (isExternal) {
+              const BrandIcon = getBrandIcon(link.href);
               return (
                 <a
                   key={link.label}
@@ -68,8 +79,12 @@ export default async function BioPage({ params }: Props) {
                       : "border border-border text-foreground hover:bg-muted"
                   }`}
                 >
+                  {BrandIcon ? (
+                    <BrandIcon size={15} aria-hidden />
+                  ) : (
+                    <ExternalLink size={14} aria-hidden />
+                  )}
                   {link.label}
-                  <ExternalLink size={14} aria-hidden />
                 </a>
               );
             }

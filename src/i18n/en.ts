@@ -22,7 +22,6 @@ const en: Dictionary = {
   highlights: [
     { value: "+20", label: "brands served" },
     { value: "+2 years", label: "of experience" },
-    { value: "Specialist", label: "in brand & social media design" },
   ],
 
   services: {
